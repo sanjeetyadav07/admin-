@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <link href="dashboard.css" rel="stylesheet">
+    </link>
+
+    <script src="dashboard.js"></script>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">Logo</div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-th nav-icon"></i>Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <div
+                    style="color: #7f8c8d; font-size: 11px; padding: 10px 20px; text-transform: uppercase; letter-spacing: 1px;">
+                    STATS</div>
+            </li>
+            <li class="nav-item">
+                <div
+                    style="color: #7f8c8d; font-size: 11px; padding: 10px 20px; text-transform: uppercase; letter-spacing: 1px;">
+                    REPORT</div>
+            </li>
+            <li class="nav-item">
+                <div
+                    style="color: #7f8c8d; font-size: 11px; padding: 10px 20px; text-transform: uppercase; letter-spacing: 1px;">
+                    ACTION</div>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-qrcode nav-icon"></i>Pincode
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-map-marker-alt nav-icon"></i>Address Check
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-clock nav-icon"></i>OTP
+                </a>
+            </li>
+            <li class="nav-item">
+                <div
+                    style="color: #7f8c8d; font-size: 11px; padding: 10px 20px; text-transform: uppercase; letter-spacing: 1px;">
+                    EVENT TRACKING</div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div></div>
+            <div class="header-icons">
+                <i class="fas fa-bars header-icon"></i>
+                <i class="fas fa-cog header-icon"></i>
+                <i class="fas fa-user header-icon"></i>
+            </div>
+        </div>
+
+        <div class="container-fluid">
+            <!-- Stats Cards Row -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-header">Alerts</div>
+                        <div class="stats-subheader">Current Alerts</div>
+                        <div class="stats-number">2,45,096</div>
+                        <div class="stats-info">
+                            <span class="positive"><i class="fas fa-arrow-up"></i> Positive Alert</span>
+                            <span class="negative"><i class="fas fa-arrow-down"></i> Negative Alert</span>
+                        </div>
+                        <!-- Mini Chart -->
+                        <div style="height: 60px; margin-top: 15px;">
+                            <canvas id="alertsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-header">Reports</div>
+                        <div class="stats-subheader">All Generated Reports</div>
+                        <div class="stats-number">3,45,678</div>
+                        <div class="stats-info">
+                            <span class="positive"><i class="fas fa-arrow-up"></i> Last Month</span>
+                            <span class="negative"><i class="fas fa-arrow-down"></i> This Month</span>
+                        </div>
+                        <div class="progress-circle" style="margin-top: 15px;">
+                            <canvas id="reportsChart" width="80" height="80"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-header">Registered KYC</div>
+                        <div class="stats-subheader">KYC Information</div>
+                        <div class="stats-number">5,56,678</div>
+                        <div class="stats-info">
+                            <span class="positive"><i class="fas fa-arrow-up"></i> Completed</span>
+                            <span class="negative"><i class="fas fa-arrow-down"></i> Pending</span>
+                        </div>
+                        <div class="progress-circle" style="margin-top: 15px;">
+                            <canvas id="kycChart" width="80" height="80"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div class="chart-title">E-mandate Statistics</div>
+                            <div>
+                                <span style="color: #27ae60; font-size: 12px; margin-right: 15px;">● Completed</span>
+                                <span style="color: #e74c3c; font-size: 12px; margin-right: 15px;">● Pending</span>
+                                <select class="year-selector">
+                                    <option>2016</option>
+                                    <option>2017</option>
+                                    <option>2018</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="height: 300px;">
+                            <canvas id="mandateChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="event-list">
+                        <div class="chart-title" style="margin-bottom: 20px;">Current Running Event</div>
+                        <div class="event-item">
+                            <div>
+                                <div class="event-name">Event Name</div>
+                                <div class="event-status status-running">Running</div>
+                            </div>
+                            <div class="event-time">9:12 PM</div>
+                        </div>
+                        <div class="event-item">
+                            <div>
+                                <div class="event-name">Event Name</div>
+                                <div class="event-status status-idle">Idle</div>
+                            </div>
+                            <div class="event-time">9:11 PM</div>
+                        </div>
+                        <div class="event-item">
+                            <div>
+                                <div class="event-name">Event Name</div>
+                                <div class="event-status status-done">Done</div>
+                            </div>
+                            <div class="event-time">9:10 PM</div>
+                        </div>
+                        <div style="text-align: center; margin-top: 20px;">
+                            <a href="#" style="color: #3498db; font-size: 12px; text-decoration: none;">Explore More <i
+                                    class="fas fa-chevron-down"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Row -->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-container">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <div class="chart-title">Event Statistics</div>
+                            <div class="chart-title">Event Search</div>
+                        </div>
+                        <table class="event-table">
+                            <thead>
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>PROCESS</th>
+                                    <th>TIME STAMP</th>
+                                    <th>ORIGIN</th>
+                                    <th>MOBILE</th>
+                                    <th>REMARK</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eventTableBody">
+                                <!-- Table rows will be added by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+</body>
+
+</html>
